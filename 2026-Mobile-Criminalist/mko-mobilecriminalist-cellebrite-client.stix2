@@ -1,0 +1,506 @@
+{
+  "type": "bundle",
+  "id": "bundle--1fae707b-b87b-4404-90ad-1fe05a377be1",
+  "objects": [
+    {
+      "type": "malware",
+      "spec_version": "2.1",
+      "id": "malware--f36b1ea3-6a1d-4d53-b056-c97050432ec9",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "name": "Mobile Criminalist Android application (MKO Systems / Oxygen Forensics)",
+      "description": "Android application of the Mobile Criminalist / Oxygen Forensic forensic suite. RESIDENT.NGO ThreatLab.",
+      "is_family": false
+    },
+    {
+      "type": "malware",
+      "spec_version": "2.1",
+      "id": "malware--028747d6-1a3b-4aaa-ae20-778207c30333",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "name": "Cellebrite client com.client.appA",
+      "description": "Cellebrite phone-to-phone/UFED client app. RESIDENT.NGO ThreatLab.",
+      "is_family": false
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--1a4862bb-c2d8-4bac-9b29-8cc480c6ff59",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "pattern": "[app:id='mko.systems.mobilecriminalist']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-14T00:00:00.000Z",
+      "description": "Application package name",
+      "indicator_types": [
+        "attribution"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--31b1f676-64b1-4604-a39a-86ed5eb69b2f",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--1a4862bb-c2d8-4bac-9b29-8cc480c6ff59",
+      "target_ref": "malware--f36b1ea3-6a1d-4d53-b056-c97050432ec9"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--990b52d4-36bc-4cdf-818b-b4e017a1f6ed",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "pattern": "[app:id='com.oxygen.forensicagent']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-14T00:00:00.000Z",
+      "description": "Application package name",
+      "indicator_types": [
+        "attribution"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--0575c80f-4ccd-48da-8627-341b441091c5",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--990b52d4-36bc-4cdf-818b-b4e017a1f6ed",
+      "target_ref": "malware--f36b1ea3-6a1d-4d53-b056-c97050432ec9"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--bda99ffb-d377-4f8f-a8d5-11eb4a244ee2",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "pattern": "[file:path='/sdcard/com.oem.oreandroidagent.hwid/']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-14T00:00:00.000Z",
+      "description": "Application device-ID folder (hwIdaa holds the Android ID), application 10.3+",
+      "indicator_types": [
+        "attribution"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--3d789b43-afd3-41e7-aa6a-9d61eaf428b7",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--bda99ffb-d377-4f8f-a8d5-11eb4a244ee2",
+      "target_ref": "malware--f36b1ea3-6a1d-4d53-b056-c97050432ec9"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--2ef31497-525c-44aa-be60-f5c5c91c6625",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "pattern": "[file:path='/storage/emulated/0/com.oem.oreandroidagent.hwid/']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-14T00:00:00.000Z",
+      "description": "Application device-ID folder (hwIdaa holds the Android ID), application 10.3+",
+      "indicator_types": [
+        "attribution"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--f04bced4-74dd-4d36-b9f0-a34077e52820",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--2ef31497-525c-44aa-be60-f5c5c91c6625",
+      "target_ref": "malware--f36b1ea3-6a1d-4d53-b056-c97050432ec9"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--a037a694-fa97-4601-bdc2-9a0d4f09e09f",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "pattern": "[file:path='/data/media/0/com.oem.oreandroidagent.hwid/']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-14T00:00:00.000Z",
+      "description": "Application device-ID folder (hwIdaa holds the Android ID), application 10.3+",
+      "indicator_types": [
+        "attribution"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--db1b9831-8075-4576-8a15-f76984036c51",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--a037a694-fa97-4601-bdc2-9a0d4f09e09f",
+      "target_ref": "malware--f36b1ea3-6a1d-4d53-b056-c97050432ec9"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--fe0e8d97-8337-4a94-81b6-6858129e15ea",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "pattern": "[file:hashes.sha256='8ddb7426f2771f128f567e5e93b08e245de566d9d6d1fa9d7c0db16a57331b67']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-14T00:00:00.000Z",
+      "description": "Application APK 9.2.0.125",
+      "indicator_types": [
+        "attribution"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--db744b7e-31ba-48fa-ac51-ac94239e30a2",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--fe0e8d97-8337-4a94-81b6-6858129e15ea",
+      "target_ref": "malware--f36b1ea3-6a1d-4d53-b056-c97050432ec9"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--6d051165-9658-46f4-a8f9-ed4f92e24fdb",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "pattern": "[file:hashes.sha256='92700937cf67649f6105d87854ce8dabfe673612124d47dfda0e10f0509a29d2']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-14T00:00:00.000Z",
+      "description": "Application APK 10.1.0.134",
+      "indicator_types": [
+        "attribution"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--905f3a5d-a012-46ec-af57-94d58005dbdd",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--6d051165-9658-46f4-a8f9-ed4f92e24fdb",
+      "target_ref": "malware--f36b1ea3-6a1d-4d53-b056-c97050432ec9"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--d792c980-d6ac-4307-9b06-2d6aa684bce5",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "pattern": "[file:hashes.sha256='edecc56479f43cf20e3fa46910ec91f9d933ea163d19334f561537567d74e61c']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-14T00:00:00.000Z",
+      "description": "Application APK 10.2.0.29",
+      "indicator_types": [
+        "attribution"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--51d0d4cb-ce20-40c8-9350-011bf3a86f57",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--d792c980-d6ac-4307-9b06-2d6aa684bce5",
+      "target_ref": "malware--f36b1ea3-6a1d-4d53-b056-c97050432ec9"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--8eb2eecf-4a20-446b-9b4e-ab3f90875f9a",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "pattern": "[file:hashes.sha256='fbe7b80e89b971031d010d6a39adc61746b372d916ae9cd3413daec363a25b85']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-14T00:00:00.000Z",
+      "description": "Application APK 10.3.1.21",
+      "indicator_types": [
+        "attribution"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--551d047e-b09d-4d2e-beef-9b75921f8a92",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--8eb2eecf-4a20-446b-9b4e-ab3f90875f9a",
+      "target_ref": "malware--f36b1ea3-6a1d-4d53-b056-c97050432ec9"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--caaae737-5d0f-4707-9f97-e0e4b23943f9",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "pattern": "[file:hashes.sha256='c1e38e5b371ede969ae93e5cc1735d7635cb4ba15ed12a443b0e80fddcc9130f']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-14T00:00:00.000Z",
+      "description": "Application APK Oxygen 10.3.0.82",
+      "indicator_types": [
+        "attribution"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7c8256bf-e26d-4b8f-b5dd-00458c4d6e3a",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--caaae737-5d0f-4707-9f97-e0e4b23943f9",
+      "target_ref": "malware--f36b1ea3-6a1d-4d53-b056-c97050432ec9"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--5d9fde42-4fec-444f-b2de-d45edb51942b",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "pattern": "[app:cert.sha256='47e92b039960cba1070eba790b8b2b7e92e5a117cfcad89dbf22297f9047fc5d']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-14T00:00:00.000Z",
+      "description": "MKO SYSTEMS cert SHA-256",
+      "indicator_types": [
+        "attribution"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--dd8e1d0b-cb74-4a3b-bf2c-99d8214dec3d",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--5d9fde42-4fec-444f-b2de-d45edb51942b",
+      "target_ref": "malware--f36b1ea3-6a1d-4d53-b056-c97050432ec9"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--9b66e3d3-8811-4a27-9157-825bc2ef290a",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "pattern": "[app:cert.sha256='4f0d468dc5091c032c24cffa15863560d24eb4866854ae081ee9363ec1f30e20']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-14T00:00:00.000Z",
+      "description": "Oxygen Forensics cert SHA-256",
+      "indicator_types": [
+        "attribution"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--7a57a292-2f25-497e-b917-131745b16e2d",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--9b66e3d3-8811-4a27-9157-825bc2ef290a",
+      "target_ref": "malware--f36b1ea3-6a1d-4d53-b056-c97050432ec9"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--35fc9eb5-f979-443e-8948-a222ba683368",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "pattern": "[app:cert.sha1='96e484902e0a3fb80779520581d17bee4a353f9f']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-14T00:00:00.000Z",
+      "description": "MKO SYSTEMS cert SHA-1",
+      "indicator_types": [
+        "attribution"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--ffc99644-5296-4b23-aa08-2e4c31a4c427",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--35fc9eb5-f979-443e-8948-a222ba683368",
+      "target_ref": "malware--f36b1ea3-6a1d-4d53-b056-c97050432ec9"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--aa500a36-aa80-4ff9-8079-b63ab34fbb9b",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "pattern": "[app:cert.sha1='295de42c5b35a7458d7a9f3f14631be44c5039ca']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-14T00:00:00.000Z",
+      "description": "Oxygen Forensics cert SHA-1",
+      "indicator_types": [
+        "attribution"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--92b6e937-5743-4cf5-8f4a-bfa9644acc09",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--aa500a36-aa80-4ff9-8079-b63ab34fbb9b",
+      "target_ref": "malware--f36b1ea3-6a1d-4d53-b056-c97050432ec9"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--643c1b92-532f-414b-9675-2a34b3550f53",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "pattern": "[file:path='/data/local/tmp/appA.apk']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-14T00:00:00.000Z",
+      "description": "Pushed Cellebrite client APK",
+      "indicator_types": [
+        "attribution"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--9505919c-d199-4a79-a46f-091f7af3a3e1",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--643c1b92-532f-414b-9675-2a34b3550f53",
+      "target_ref": "malware--028747d6-1a3b-4aaa-ae20-778207c30333"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--86b2907a-2cae-4fa6-8340-91f2a1d5a1a0",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "pattern": "[file:path='/data/local/tmp/backupService.log']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-14T00:00:00.000Z",
+      "description": "Operator logcat capture of BackupManagerService during adb backup",
+      "indicator_types": [
+        "attribution"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--cbecbce9-bf51-418e-bf23-54cdb0d4a73b",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--86b2907a-2cae-4fa6-8340-91f2a1d5a1a0",
+      "target_ref": "malware--028747d6-1a3b-4aaa-ae20-778207c30333"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--ea1cbf34-db96-472c-a742-94937972d4ee",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "pattern": "[file:hashes.sha256='8f175fea8d5924d04fb2f88b10b9b5b75cbbcd5333a56f6caccdbf79249006f0']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-14T00:00:00.000Z",
+      "description": "com.client.appA 4.0.0.27",
+      "indicator_types": [
+        "attribution"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--8a47c472-9187-4517-83ee-98e9bbddd096",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--ea1cbf34-db96-472c-a742-94937972d4ee",
+      "target_ref": "malware--028747d6-1a3b-4aaa-ae20-778207c30333"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--0f0d3751-8d8f-47b5-af63-282cd9484189",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "pattern": "[app:cert.sha256='49b7368bd28c936ac824bf6040101f57f2c42ce4e9e16877dab2f44922683213']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-14T00:00:00.000Z",
+      "description": "O=Cellebrite signing cert SHA-256",
+      "indicator_types": [
+        "attribution"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--63fc9437-dbf2-4919-bff9-62598453438d",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--0f0d3751-8d8f-47b5-af63-282cd9484189",
+      "target_ref": "malware--028747d6-1a3b-4aaa-ae20-778207c30333"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--9160d21f-f4e5-47c1-aec0-0888a42d9421",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "pattern": "[app:cert.sha1='e0d47370b17aa21e019f4a81a36990ef4542a2d0']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-14T00:00:00.000Z",
+      "description": "O=Cellebrite signing cert SHA-1",
+      "indicator_types": [
+        "attribution"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--03b7bd75-2814-4121-a910-31843044aa3f",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--9160d21f-f4e5-47c1-aec0-0888a42d9421",
+      "target_ref": "malware--028747d6-1a3b-4aaa-ae20-778207c30333"
+    },
+    {
+      "type": "indicator",
+      "spec_version": "2.1",
+      "id": "indicator--bf4ceaba-4191-4296-a462-9bc4fcd10196",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "pattern": "[app:id='com.client.appA']",
+      "pattern_type": "stix",
+      "valid_from": "2026-12-14T00:00:00.000Z",
+      "description": "Cellebrite client package",
+      "indicator_types": [
+        "attribution"
+      ]
+    },
+    {
+      "type": "relationship",
+      "spec_version": "2.1",
+      "id": "relationship--dddd4ff5-b12c-48be-bc23-3a0ec9d95af8",
+      "created": "2026-12-14T00:00:00.000Z",
+      "modified": "2026-12-14T00:00:00.000Z",
+      "relationship_type": "indicates",
+      "source_ref": "indicator--bf4ceaba-4191-4296-a462-9bc4fcd10196",
+      "target_ref": "malware--028747d6-1a3b-4aaa-ae20-778207c30333"
+    }
+  ]
+}
